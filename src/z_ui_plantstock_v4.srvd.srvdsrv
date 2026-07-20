@@ -1,0 +1,4 @@
+@EndUserText.label: 'Z_UI_PLANTSTOCK_V4'
+define service Z_UI_PLANTSTOCK_V4 {
+  expose Z_C_PlantStockMap as PlantStock;
+}

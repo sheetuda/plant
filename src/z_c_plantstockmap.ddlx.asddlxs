@@ -1,0 +1,72 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.selectionPresentationVariant: [{
+  id: 'dashboardView',
+  text: 'Executive Dashboard',
+  presentationVariantQualifier: 'dashboardView',
+  selectionVariantQualifier: 'dashboardView'
+}]
+
+@UI.presentationVariant: [{
+  qualifier: 'dashboardView',
+  visualizations: [
+    { type: #AS_CHART, qualifier: 'StockByPlantChart' }, // Draws the Chart at the top
+    { type: #AS_LINEITEM }                               // Draws the Table at the bottom
+  ]
+}]
+
+@UI.selectionVariant: [{
+  qualifier: 'dashboardView'
+}]
+
+// --- 2. DEFINE THE CHART STRUCTURE ---
+@UI.chart: [{
+  qualifier: 'StockByPlantChart',
+  chartType: #COLUMN,
+  dimensions: ['Plant'],            // X-Axis
+  measures: ['AvailableStock'],     // Y-Axis (Your casted decimal field!)
+  description: 'Total Stock Volume by Plant'
+}]
+
+annotate view Z_C_PlantStockMap with 
+{
+  @UI.facet: [
+    { id: 'MapTooltip', 
+      type: #FIELDGROUP_REFERENCE, 
+      targetQualifier: 'StockData', 
+      label: 'Stock Information' }
+  ]
+
+  // --- PLANT ---
+  @UI.lineItem:       [{ position: 10 }]  
+  @UI.selectionField: [{ position: 10 }]  
+  Plant;
+
+  // --- MATERIAL ---
+  @UI.lineItem:       [{ position: 20 }]  
+  @UI.selectionField: [{ position: 20 }]  
+  @UI.fieldGroup:     [{ qualifier: 'StockData', position: 10 }]
+  Material;
+
+  // --- AVAILABLE STOCK ---
+  @UI.lineItem:       [{ position: 30 }]  
+  @EndUserText.label: 'Available Stock'
+  @UI.fieldGroup:     [{ qualifier: 'StockData', position: 20 }]
+  AvailableStock;
+  
+  // --- COUNTRY & CITY ---
+  @UI.lineItem:       [{ position: 40 }]  
+  @UI.fieldGroup:     [{ qualifier: 'StockData', position: 30 }]
+  Country;
+
+  @UI.lineItem:       [{ position: 50 }]  
+  @UI.fieldGroup:     [{ qualifier: 'StockData', position: 40 }]
+  City;
+
+  // --- COORDINATES ---
+  @UI.identification: [{ position: 10 }]
+  Latitude;
+  
+  @UI.identification: [{ position: 20 }]
+  Longitude;
+}
